@@ -1,0 +1,41 @@
+<%- include("partials/head", { title, pageClass }) %>
+
+<section class="auth-card neon-frame">
+  <header class="card-top">Login</header>
+  <div class="card-body">
+    <h1>Login to Your Account</h1>
+    <%- include("partials/flash") %>
+
+    <form action="/login" method="POST" class="auth-form">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="yourname@gmail.com"
+        required
+        autocomplete="email"
+      />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        placeholder="Enter password"
+        required
+        autocomplete="current-password"
+      />
+
+      <a class="text-link left" href="/forgot-password">Forgot Password?</a>
+      <button type="submit" class="glow-btn">Login</button>
+    </form>
+
+    <p class="auth-footer">
+      Don't have an account?
+      <a href="/register">Register</a>
+    </p>
+  </div>
+</section>
+
+<%- include("partials/footer") %>

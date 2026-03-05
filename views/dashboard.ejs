@@ -1,0 +1,79 @@
+<%- include("partials/head", { title, pageClass }) %>
+
+<section class="dashboard-shell neon-frame">
+  <header class="dashboard-header neon-frame-light">
+    <div class="profile-cluster">
+      <% if (user.profilePhoto) { %>
+        <img class="avatar" src="<%= user.profilePhoto %>" alt="Profile Photo" />
+      <% } else { %>
+        <div class="avatar avatar-fallback"><%= user.name[0].toUpperCase() %></div>
+      <% } %>
+
+      <div>
+        <h1>Welcome, <%= user.name %>!</h1>
+        <p><%= user.email %></p>
+      </div>
+    </div>
+
+    <form action="/logout" method="POST">
+      <button class="small-btn" type="submit">Logout</button>
+    </form>
+  </header>
+
+  <%- include("partials/flash") %>
+
+  <div class="dashboard-grid">
+    <aside class="left-panel neon-frame-light">
+      <h2>Your Notes</h2>
+      <div class="note-list">
+        <% if (!notes.length) { %>
+          <p class="empty-text">No saved notes yet.</p>
+        <% } %>
+
+        <% notes.forEach(function(note) { %>
+          <article class="note-card">
+            <p><%= note.content %></p>
+            <div class="note-meta">
+              <span><%= new Date(note.createdAt).toLocaleString() %></span>
+              <form action="/notes/<%= note._id %>/delete" method="POST">
+                <button type="submit" class="link-btn delete-note-btn">Delete</button>
+              </form>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </aside>
+
+    <section class="right-panel neon-frame-light">
+      <h2>Write your note</h2>
+      <form action="/notes" method="POST" class="note-form">
+        <textarea
+          name="noteContent"
+          placeholder="Write your notes here..."
+          maxlength="2000"
+          required
+        ></textarea>
+        <button type="submit" class="glow-btn">Save Note</button>
+      </form>
+
+      <div class="divider"></div>
+
+      <h2>Update Profile Photo</h2>
+      <form action="/profile/photo" method="POST" enctype="multipart/form-data" class="profile-form">
+        <div class="file-control">
+          <input
+            id="profilePhotoDashboard"
+            name="profilePhoto"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            required
+          />
+          <span class="file-name" data-file-name>Choose new image...</span>
+        </div>
+        <button type="submit" class="small-btn">Update Photo</button>
+      </form>
+    </section>
+  </div>
+</section>
+
+<%- include("partials/footer") %>
